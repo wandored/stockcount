@@ -1,13 +1,16 @@
 # Create a ubuntu base image with python 3
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 
 # Set the working directory
 WORKDIR /stockcount
 
+ENV PATH="/opt/venv/bin:$PATH"
+
 # Install the dependencies
 COPY ./requirements.txt /stockcount/requirements.txt
 COPY ./etc/config.json /etc/config.json
-RUN apt update && apt install -y python3-pip libpq-dev
+RUN apt-get update && apt-get install -y python3-venv python3-dev gcc libpq-dev \
+    && python3 -m venv /opt/venv
 RUN pip3 install --no-cache-dir --upgrade -r requirements.txt
 
 # Copy the app

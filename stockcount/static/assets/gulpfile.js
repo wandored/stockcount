@@ -7,13 +7,10 @@
 */
 
 var autoprefixer = require('gulp-autoprefixer');
-var browserSync = require('browser-sync').create();
 var cleanCss = require('gulp-clean-css');
 var gulp = require('gulp');
-const npmDist = require('gulp-npm-dist');
-var sass = require('gulp-sass')(require('node-sass'));
+var sass = require('gulp-sass')(require('sass'));
 var wait = require('gulp-wait');
-var sourcemaps = require('gulp-sourcemaps');
 var rename = require("gulp-rename");
 
 // Define COMMON paths
@@ -30,16 +27,13 @@ const paths = {
 
 // Compile SCSS
 gulp.task('scss', function() {
-    return gulp.src([paths.src.scss + '/material-dashboard.scss'])
+    return gulp.src([paths.src.scss + '/material-dashboard.scss'], { sourcemaps: true })
         .pipe(wait(500))
-        .pipe(sourcemaps.init())
         .pipe(sass().on('error', sass.logError))
         .pipe(autoprefixer({
             overrideBrowserslist: ['> 1%']
         }))
-        .pipe(sourcemaps.write('.'))
-        .pipe(gulp.dest(paths.src.css))
-        .pipe(browserSync.stream());
+        .pipe(gulp.dest(paths.src.css, { sourcemaps: '.' }));
 });
 
 // Minify CSS

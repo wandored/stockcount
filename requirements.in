@@ -1,4 +1,6 @@
 asgiref
+# Flask-Security 5.4 relies on bcrypt's pre-5.0 truncation of long HMACs.
+bcrypt<5
 blueprint
 flask
 flask-login
@@ -18,5 +20,3 @@ uvicorn
 werkzeug
 wtforms
 wtforms-sqlalchemy
-os
-
